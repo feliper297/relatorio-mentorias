@@ -1,3 +1,36 @@
+import { getMentores } from '@/lib/mentorias'
+import OverviewCards from '@/components/dashboard/OverviewCards'
+import MonthlyTrendChart from '@/components/dashboard/MonthlyTrendChart'
+import MentorRankingChart from '@/components/dashboard/MentorRankingChart'
+import GoalAdherenceChart from '@/components/dashboard/GoalAdherenceChart'
+import MentoriasTable from '@/components/dashboard/MentoriasTable'
+
 export default function DashboardPage() {
-  return <main className="p-8 text-gray-500">Carregando dashboard…</main>
+  const mentores = getMentores()
+
+  return (
+    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <h1 className="text-2xl font-semibold text-gray-900">Dashboard de Metas de Mentoria</h1>
+      <p className="mt-1 text-sm text-gray-500">Acompanhamento de sessões realizadas vs. meta, por mentor.</p>
+
+      <div className="mt-6">
+        <OverviewCards mentores={mentores} />
+      </div>
+
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <MonthlyTrendChart mentores={mentores} />
+        </div>
+        <GoalAdherenceChart mentores={mentores} />
+      </div>
+
+      <div className="mt-6">
+        <MentorRankingChart mentores={mentores} />
+      </div>
+
+      <div className="mt-6">
+        <MentoriasTable mentores={mentores} />
+      </div>
+    </main>
+  )
 }
