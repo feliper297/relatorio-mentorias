@@ -12,5 +12,5 @@ export type Mentor = {
   qtdeMentorados: number
   metaMensal: number
   meses: MesData[]
-  totalGeral: number
+  totalGeral: number // inclui sessões parciais do mês em andamento (Julho), mesmo com mes.total = null nesse mês
 }
