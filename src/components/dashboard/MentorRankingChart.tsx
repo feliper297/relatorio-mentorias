@@ -1,6 +1,6 @@
 'use client'
 
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Bar, BarChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import Card from '@/components/ui/Card'
 import { getMentorRanking } from '@/lib/mentorias'
 import type { Mentor } from '@/types/mentoria'
@@ -19,7 +19,9 @@ export default function MentorRankingChart({ mentores }: { mentores: Mentor[] })
           <XAxis type="number" tick={{ fontSize: 12 }} allowDecimals={false} />
           <YAxis type="category" dataKey="nome" tick={{ fontSize: 12 }} width={90} />
           <Tooltip />
-          <Bar dataKey="totalGeral" name="Sessões" fill="#2563eb" radius={[0, 4, 4, 0]} />
+          <Bar dataKey="totalGeral" name="Sessões" fill="#2563eb" radius={[0, 4, 4, 0]}>
+            <LabelList dataKey="totalGeral" position="right" style={{ fontSize: 12, fill: '#374151' }} />
+          </Bar>
         </BarChart>
       </ResponsiveContainer>
     </Card>

@@ -1,6 +1,7 @@
 'use client'
 
 import { Fragment, useMemo, useState } from 'react'
+import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import Card from '@/components/ui/Card'
 import Select from '@/components/ui/Select'
 import SearchInput from '@/components/ui/SearchInput'
@@ -16,6 +17,21 @@ const STATUS_OPTIONS: { label: string; value: GoalStatus | 'todos' }[] = [
   { label: 'Em andamento', value: 'em_andamento' },
 ]
 
+const CORES_LINHA = [
+  '#2563eb',
+  '#dc2626',
+  '#16a34a',
+  '#d97706',
+  '#7c3aed',
+  '#0891b2',
+  '#db2777',
+  '#65a30d',
+  '#4b5563',
+  '#0d9488',
+]
+
+type Aba = 'tabela' | 'grafico'
+
 export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
   const rows = useMemo(() => getTableRows(mentores), [mentores])
 
@@ -30,6 +46,7 @@ export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
   const [statusFiltro, setStatusFiltro] = useState<GoalStatus | 'todos'>('todos')
   const [busca, setBusca] = useState('')
   const [expandido, setExpandido] = useState<string | null>(null)
+  const [aba, setAba] = useState<Aba>('tabela')
 
   const filtradas = rows.filter(row => {
     if (mentorFiltro !== 'todos' && row.mentorId !== mentorFiltro) return false
@@ -39,11 +56,55 @@ export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
     return true
   })
 
+  const mentoresGrafico = useMemo(() => {
+    const ids = Array.from(new Set(filtradas.map(row => row.mentorId)))
+    return ids.map(id => ({ id, nome: rows.find(row => row.mentorId === id)!.mentorNome }))
+  }, [filtradas, rows])
+
+  const chartData = MESES.map(mesNome => {
+    const ponto: Record<string, number | string | null> = { mes: mesNome }
+    for (const mentor of mentoresGrafico) {
+      const row = rows.find(r => r.mentorId === mentor.id && r.mes === mesNome)
+      if (!row) {
+        ponto[mentor.nome] = null
+      } else if (row.sessoesRealizadas !== null) {
+        ponto[mentor.nome] = row.sessoesRealizadas
+      } else {
+        // mês em andamento (ex.: Julho): usa o parcial das semanas já lançadas para a linha chegar até o mês atual
+        const parcial = row.semanas.reduce((soma: number, s) => soma + (s ?? 0), 0)
+        ponto[mentor.nome] = parcial
+      }
+    }
+    return ponto
+  })
+
   return (
     <Card className="p-5">
-      <h2 className="mb-4 text-sm font-semibold text-gray-700">Detalhamento por mentor e mês</h2>
+      <div className="mb-1 flex items-center justify-between">
+        <h2 className="text-sm font-semibold text-gray-700">Detalhamento por mentor e mês</h2>
+        <div className="flex gap-1 rounded-lg border border-gray-200 p-0.5">
+          <button
+            type="button"
+            onClick={() => setAba('tabela')}
+            className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+              aba === 'tabela' ? 'bg-blue-600 text-white' : 'text-gray-500 hover:text-gray-700'
+            }`}
+          >
+            Tabela
+          </button>
+          <button
+            type="button"
+            onClick={() => setAba('grafico')}
+            className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+              aba === 'grafico' ? 'bg-blue-600 text-white' : 'text-gray-500 hover:text-gray-700'
+            }`}
+          >
+            Gráfico
+          </button>
+        </div>
+      </div>
 
-      <div className="mb-4 flex flex-wrap items-end gap-3">
+      <div className="mb-4 mt-3 flex flex-wrap items-end gap-3">
         <SearchInput value={busca} onChange={setBusca} placeholder="Buscar mentor..." />
         <Select label="Mentor" value={mentorFiltro} onChange={setMentorFiltro} options={mentorOptions} />
         <Select label="Mês" value={mesFiltro} onChange={setMesFiltro} options={mesOptions} />
@@ -55,6 +116,32 @@ export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
         />
       </div>
 
+      {aba === 'grafico' ? (
+        filtradas.length === 0 ? (
+          <p className="py-6 text-center text-sm text-gray-400">Nenhum registro encontrado para os filtros selecionados.</p>
+        ) : (
+          <ResponsiveContainer width="100%" height={340}>
+            <LineChart data={chartData}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+              <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
+              <YAxis tick={{ fontSize: 12 }} allowDecimals={false} />
+              <Tooltip />
+              <Legend />
+              {mentoresGrafico.map((mentor, i) => (
+                <Line
+                  key={mentor.id}
+                  type="monotone"
+                  dataKey={mentor.nome}
+                  stroke={CORES_LINHA[i % CORES_LINHA.length]}
+                  strokeWidth={2}
+                  dot
+                  connectNulls
+                />
+              ))}
+            </LineChart>
+          </ResponsiveContainer>
+        )
+      ) : (
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
@@ -111,6 +198,7 @@ export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
           <p className="py-6 text-center text-sm text-gray-400">Nenhum registro encontrado para os filtros selecionados.</p>
         )}
       </div>
+      )}
     </Card>
   )
 }

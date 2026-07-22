@@ -1,10 +1,17 @@
 import mentoresJson from '../../data/mentorias.json'
-import type { Mentor, MesData, MesNome } from '@/types/mentoria'
+import mentoradosJson from '../../data/mentorados.json'
+import evolucaoMentoradosJson from '../../data/evolucao-mentorados.json'
+import type { Mentor, MentoradoEvolucao, MesData, MesNome } from '@/types/mentoria'
 
 export const MESES: MesNome[] = ['Março', 'Abril', 'Maio', 'Junho', 'Julho']
+export const MESES_EVOLUCAO_MENTORADOS: MesNome[] = ['Abril', 'Maio', 'Junho', 'Julho']
 
 export function getMentores(): Mentor[] {
   return mentoresJson as Mentor[]
+}
+
+export function getEvolucaoMentorados(): MentoradoEvolucao[] {
+  return evolucaoMentoradosJson as MentoradoEvolucao[]
 }
 
 export type Overview = {
@@ -20,12 +27,11 @@ export type Overview = {
 // andamento — é intencional (ver docs/2026-07-22-mentorship-dashboard-design.md).
 export function getOverview(mentores: Mentor[]): Overview {
   let totalSessoes = 0
-  let mentoradosAtendidos = 0
+  const mentoradosAtendidos = (mentoradosJson as string[]).length
   let mesesFechados = 0
   let mesesAtingiram = 0
 
   for (const mentor of mentores) {
-    mentoradosAtendidos += mentor.qtdeMentorados
     for (const mes of mentor.meses) {
       if (mes.total !== null) {
         totalSessoes += mes.total
@@ -104,6 +110,24 @@ export function getGoalAdherence(mentores: Mentor[]): GoalAdherenceSlice[] {
     { status: 'Não atingiu', value: naoAtingiu, statusKey: 'nao_atingiu' },
     { status: 'Em andamento', value: emAndamento, statusKey: 'em_andamento' },
   ]
+}
+
+export type MentorInativo = { id: string; nome: string; ultimasSemanas: (number | null)[] }
+
+// Aproxima "últimos 15 dias" pelas 2 últimas semanas de Julho (S01 e S02), já que os
+// dados são semanais e não têm datas exatas (ver conversa que definiu essa regra).
+export function getMentoresInativos15Dias(mentores: Mentor[]): MentorInativo[] {
+  return mentores
+    .filter(mentor => {
+      const julho = mentor.meses.find(m => m.mes === 'Julho')
+      if (!julho) return false
+      const [s01, s02] = julho.semanas
+      return !s01 && !s02
+    })
+    .map(mentor => {
+      const julho = mentor.meses.find(m => m.mes === 'Julho')!
+      return { id: mentor.id, nome: mentor.nome, ultimasSemanas: julho.semanas.slice(0, 2) }
+    })
 }
 
 export type MentorMonthRow = {

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Dashboard de Mentorias',
+  title: 'Relatório de Mentorias',
   description: 'Acompanhamento de metas de sessões de mentoria por mentor',
 }
 
