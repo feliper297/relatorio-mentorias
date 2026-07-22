@@ -11,7 +11,8 @@ export default function MentorRankingChart({ mentores }: { mentores: Mentor[] })
 
   return (
     <Card className="p-5">
-      <h2 className="mb-4 text-sm font-semibold text-gray-700">Ranking de mentores (total geral de sessões)</h2>
+      <h2 className="text-sm font-semibold text-gray-700">Ranking de mentores (total geral de sessões)</h2>
+      <p className="mb-4 text-xs text-gray-400">Inclui sessões parciais do mês em andamento (Julho)</p>
       <ResponsiveContainer width="100%" height={height}>
         <BarChart data={data} layout="vertical" margin={{ left: 24 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" horizontal={false} />
