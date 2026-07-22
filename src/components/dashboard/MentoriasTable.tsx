@@ -75,7 +75,16 @@ export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
                 <Fragment key={key}>
                   <tr
                     onClick={() => setExpandido(isExpandida ? null : key)}
-                    className="cursor-pointer border-b border-gray-100 hover:bg-gray-50"
+                    onKeyDown={e => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        setExpandido(isExpandida ? null : key)
+                      }
+                    }}
+                    tabIndex={0}
+                    role="button"
+                    aria-expanded={isExpandida}
+                    className="cursor-pointer border-b border-gray-100 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset"
                   >
                     <td className="py-2 pr-4 text-gray-900">{row.mentorNome}</td>
                     <td className="py-2 pr-4 text-gray-600">{row.mes}</td>
