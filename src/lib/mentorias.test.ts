@@ -50,6 +50,15 @@ describe('getOverview', () => {
     // 2 de 4 fechados = 50%
     expect(result.taxaAtingimento).toBe(50)
   })
+
+  it('não lança e retorna taxaAtingimento 0 quando não há mentores (divisão por zero)', () => {
+    const result = getOverview([])
+    expect(() => getOverview([])).not.toThrow()
+    expect(result.totalSessoes).toBe(0)
+    expect(result.mentoresAtivos).toBe(0)
+    expect(result.mentoradosAtendidos).toBe(0)
+    expect(result.taxaAtingimento).toBe(0)
+  })
 })
 
 describe('getStatus', () => {
@@ -93,6 +102,28 @@ describe('getGoalAdherence', () => {
     expect(byKey.atingiu).toBe(2)
     expect(byKey.nao_atingiu).toBe(2)
     expect(byKey.em_andamento).toBe(6)
+  })
+
+  it('mentor com todos os meses em null contribui 0 para atingiu/não atingiu e soma em em_andamento, sem lançar', () => {
+    const mentorTodoNull: Mentor = {
+      id: 'carla',
+      nome: 'Carla',
+      qtdeMentorados: 1,
+      metaMensal: 3,
+      totalGeral: 0,
+      meses: [
+        { mes: 'Março', semanas: [null, null, null, null], total: null },
+        { mes: 'Abril', semanas: [null, null, null, null], total: null },
+        { mes: 'Maio', semanas: [null, null, null, null], total: null },
+        { mes: 'Junho', semanas: [null, null, null, null], total: null },
+        { mes: 'Julho', semanas: [null, null, null, null], total: null },
+      ],
+    }
+    const adherence = getGoalAdherence([mentorTodoNull])
+    const byKey = Object.fromEntries(adherence.map(a => [a.statusKey, a.value]))
+    expect(byKey.atingiu).toBe(0)
+    expect(byKey.nao_atingiu).toBe(0)
+    expect(byKey.em_andamento).toBe(5)
   })
 })
 
