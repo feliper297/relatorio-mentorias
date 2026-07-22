@@ -1,6 +1,6 @@
 'use client'
 
-import { Bar, CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Bar, CartesianGrid, Cell, ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import Card from '@/components/ui/Card'
 import { getMonthlyTrend } from '@/lib/mentorias'
 import type { Mentor } from '@/types/mentoria'
@@ -18,7 +18,11 @@ export default function MonthlyTrendChart({ mentores }: { mentores: Mentor[] }) 
           <YAxis tick={{ fontSize: 12 }} allowDecimals={false} />
           <Tooltip />
           <Legend />
-          <Bar dataKey="sessoes" name="Sessões realizadas" fill="#2563eb" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="sessoes" name="Sessões realizadas" radius={[4, 4, 0, 0]}>
+            {data.map(point => (
+              <Cell key={point.mes} fill={point.meta === null ? '#d1d5db' : '#2563eb'} />
+            ))}
+          </Bar>
           <Line
             type="monotone"
             dataKey="meta"
