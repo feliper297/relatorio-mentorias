@@ -195,7 +195,7 @@ export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
                   {isExpandida && (
                     <tr className="border-b border-gray-100 bg-gray-50">
                       <td colSpan={6} className="py-2 pr-4 text-xs text-gray-500">
-                        Semanas: {row.semanas.map((s, i) => `S0${i + 1}: ${s ?? '—'}`).join('  ·  ')}
+                        Semanas: {row.semanas.map((s, i) => `Semana ${i + 1}: ${s ?? '—'}`).join('  ·  ')}
                       </td>
                     </tr>
                   )}
