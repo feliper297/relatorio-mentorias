@@ -111,7 +111,7 @@ export default function EvolucaoMentoradosTable() {
   return (
     <Card className="p-5">
       <div className="mb-1 flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-gray-700">Evolução dos mentorados</h2>
+        <h2 className="text-sm font-semibold text-gray-700">Evolução dos mentorados na visão dos mentores</h2>
         <div className="flex gap-1 rounded-lg border border-gray-200 p-0.5">
           <button
             type="button"
