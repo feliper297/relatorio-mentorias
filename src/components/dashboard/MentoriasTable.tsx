@@ -176,7 +176,17 @@ export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
                     <td className="py-2 pr-4 text-gray-900">{row.mentorNome}</td>
                     <td className="py-2 pr-4 text-gray-600">{row.mes}</td>
                     <td className="py-2 pr-4 text-gray-600">{row.qtdeMentorados}</td>
-                    <td className="py-2 pr-4 text-gray-900">{row.sessoesRealizadas ?? '—'}</td>
+                    <td
+                      className={`py-2 pr-4 font-medium ${
+                        row.status === 'atingiu'
+                          ? 'text-green-700'
+                          : row.status === 'nao_atingiu'
+                            ? 'text-red-700'
+                            : 'text-gray-900'
+                      }`}
+                    >
+                      {row.sessoesRealizadas ?? '—'}
+                    </td>
                     <td className="py-2 pr-4 text-gray-600">{row.metaMensal}</td>
                     <td className="py-2 pr-4">
                       <StatusBadge status={row.status} />
