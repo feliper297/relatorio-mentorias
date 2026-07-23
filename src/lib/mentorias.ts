@@ -21,10 +21,10 @@ export type Overview = {
   taxaAtingimento: number
 }
 
-// Nota: totalGeral (usado em getMentorRanking) inclui sessões parciais de meses em
-// andamento (ex.: Julho), mas getOverview/getMonthlyTrend somam apenas meses fechados
-// (mes.total !== null). Por isso os números não batem exatamente durante um mês em
-// andamento — é intencional (ver docs/2026-07-22-mentorship-dashboard-design.md).
+// Nota: totalSessoes inclui sessões parciais de meses em andamento (ex.: Julho), assim
+// como totalGeral (usado em getMentorRanking). Já taxaAtingimento considera apenas
+// meses fechados (mes.total !== null), pois um mês em andamento ainda não tem um
+// resultado final para avaliar contra a meta.
 export function getOverview(mentores: Mentor[]): Overview {
   let totalSessoes = 0
   const mentoradosAtendidos = (mentoradosJson as string[]).length
@@ -37,6 +37,8 @@ export function getOverview(mentores: Mentor[]): Overview {
         totalSessoes += mes.total
         mesesFechados += 1
         if (mes.total >= mentor.metaMensal) mesesAtingiram += 1
+      } else {
+        totalSessoes += mes.semanas.reduce((soma: number, s) => soma + (s ?? 0), 0)
       }
     }
   }
