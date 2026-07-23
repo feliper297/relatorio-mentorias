@@ -10,8 +10,13 @@ type Aba = 'linhas' | 'barras'
 
 export default function MonthlyTrendChart({ mentores }: { mentores: Mentor[] }) {
   const metaTotal = mentores.reduce((soma, mentor) => soma + mentor.metaMensal, 0)
+  const julhoParcial = mentores.reduce((soma, mentor) => {
+    const julho = mentor.meses.find(m => m.mes === 'Julho')
+    const parcial = julho ? julho.semanas.reduce((s: number, v) => s + (v ?? 0), 0) : 0
+    return soma + parcial
+  }, 0)
   const data = getMonthlyTrend(mentores).map(d =>
-    d.mes === 'Julho' ? { ...d, sessoes: 34, meta: d.meta ?? metaTotal } : d
+    d.mes === 'Julho' ? { ...d, sessoes: julhoParcial, meta: d.meta ?? metaTotal } : d
   )
   const [aba, setAba] = useState<Aba>('barras')
 
