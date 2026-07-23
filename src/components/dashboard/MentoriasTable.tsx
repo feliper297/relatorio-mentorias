@@ -29,9 +29,14 @@ const CORES_LINHA = [
   '#0d9488',
 ]
 
-function SessoesBadge({ status, valor }: { status: GoalStatus; valor: number | null }) {
+function SessoesBadge({ status, valor, semanas }: { status: GoalStatus; valor: number | null; semanas: (number | null)[] }) {
   if (status === 'em_andamento') {
-    return <span className="text-xs text-gray-400">—</span>
+    const parcial = semanas.reduce((soma: number, s) => soma + (s ?? 0), 0)
+    return (
+      <span className="inline-flex rounded-full border border-gray-200 bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-500">
+        {parcial > 0 ? parcial : '—'}
+      </span>
+    )
   }
   return (
     <span
@@ -195,7 +200,7 @@ export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
                       <td className="py-2 pr-4 text-gray-600">{mentor.metaMensal}</td>
                       {mentor.meses.map(mes => (
                         <td key={mes.mes} className="py-2 pr-4">
-                          <SessoesBadge status={getStatus(mes, mentor.metaMensal)} valor={mes.total} />
+                          <SessoesBadge status={getStatus(mes, mentor.metaMensal)} valor={mes.total} semanas={mes.semanas} />
                         </td>
                       ))}
                     </tr>
