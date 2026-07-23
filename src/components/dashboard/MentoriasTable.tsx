@@ -5,8 +5,7 @@ import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, X
 import Card from '@/components/ui/Card'
 import Select from '@/components/ui/Select'
 import SearchInput from '@/components/ui/SearchInput'
-import StatusBadge from '@/components/ui/StatusBadge'
-import { MESES, getTableRows } from '@/lib/mentorias'
+import { MESES, getStatus, getTableRows } from '@/lib/mentorias'
 import type { GoalStatus } from '@/lib/mentorias'
 import type { Mentor } from '@/types/mentoria'
 
@@ -30,6 +29,21 @@ const CORES_LINHA = [
   '#0d9488',
 ]
 
+function SessoesBadge({ status, valor }: { status: GoalStatus; valor: number | null }) {
+  if (status === 'em_andamento') {
+    return <span className="text-xs text-gray-400">—</span>
+  }
+  return (
+    <span
+      className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+        status === 'atingiu' ? 'border-green-200 bg-green-50 text-green-700' : 'border-red-200 bg-red-50 text-red-700'
+      }`}
+    >
+      {valor}
+    </span>
+  )
+}
+
 type Aba = 'tabela' | 'grafico'
 
 export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
@@ -48,22 +62,24 @@ export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
   const [expandido, setExpandido] = useState<string | null>(null)
   const [aba, setAba] = useState<Aba>('tabela')
 
-  const filtradas = rows.filter(row => {
-    if (mentorFiltro !== 'todos' && row.mentorId !== mentorFiltro) return false
-    if (mesFiltro !== 'todos' && row.mes !== mesFiltro) return false
-    if (statusFiltro !== 'todos' && row.status !== statusFiltro) return false
-    if (busca && !row.mentorNome.toLowerCase().includes(busca.toLowerCase())) return false
+  const mentoresFiltrados = mentores.filter(mentor => {
+    if (mentorFiltro !== 'todos' && mentor.id !== mentorFiltro) return false
+    if (busca && !mentor.nome.toLowerCase().includes(busca.toLowerCase())) return false
+    if (statusFiltro !== 'todos') {
+      if (mesFiltro !== 'todos') {
+        const mes = mentor.meses.find(m => m.mes === mesFiltro)
+        if (!mes || getStatus(mes, mentor.metaMensal) !== statusFiltro) return false
+      } else {
+        const algumMesBate = mentor.meses.some(mes => getStatus(mes, mentor.metaMensal) === statusFiltro)
+        if (!algumMesBate) return false
+      }
+    }
     return true
   })
 
-  const mentoresGrafico = useMemo(() => {
-    const ids = Array.from(new Set(filtradas.map(row => row.mentorId)))
-    return ids.map(id => ({ id, nome: rows.find(row => row.mentorId === id)!.mentorNome }))
-  }, [filtradas, rows])
-
   const chartData = MESES.map(mesNome => {
     const ponto: Record<string, number | string | null> = { mes: mesNome }
-    for (const mentor of mentoresGrafico) {
+    for (const mentor of mentoresFiltrados) {
       const row = rows.find(r => r.mentorId === mentor.id && r.mes === mesNome)
       if (!row) {
         ponto[mentor.nome] = null
@@ -117,7 +133,7 @@ export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
       </div>
 
       {aba === 'grafico' ? (
-        filtradas.length === 0 ? (
+        mentoresFiltrados.length === 0 ? (
           <p className="py-6 text-center text-sm text-gray-400">Nenhum registro encontrado para os filtros selecionados.</p>
         ) : (
           <ResponsiveContainer width="100%" height={340}>
@@ -127,7 +143,7 @@ export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
               <YAxis tick={{ fontSize: 12 }} allowDecimals={false} />
               <Tooltip />
               <Legend />
-              {mentoresGrafico.map((mentor, i) => (
+              {mentoresFiltrados.map((mentor, i) => (
                 <Line
                   key={mentor.id}
                   type="monotone"
@@ -142,79 +158,74 @@ export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
           </ResponsiveContainer>
         )
       ) : (
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] text-left text-sm">
-          <thead>
-            <tr className="border-b border-gray-200 text-gray-500">
-              <th className="py-2 pr-4 font-medium">Mentor</th>
-              <th className="py-2 pr-4 font-medium">Mês</th>
-              <th className="py-2 pr-4 font-medium">Mentorados</th>
-              <th className="py-2 pr-4 font-medium">Sessões</th>
-              <th className="py-2 pr-4 font-medium">Meta</th>
-              <th className="py-2 pr-4 font-medium">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtradas.map(row => {
-              const key = `${row.mentorId}-${row.mes}`
-              const isExpandida = expandido === key
-              return (
-                <Fragment key={key}>
-                  <tr
-                    onClick={() => setExpandido(isExpandida ? null : key)}
-                    onKeyDown={e => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault()
-                        setExpandido(isExpandida ? null : key)
-                      }
-                    }}
-                    tabIndex={0}
-                    role="button"
-                    aria-expanded={isExpandida}
-                    className="cursor-pointer border-b border-gray-100 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset"
-                  >
-                    <td className="py-2 pr-4 text-gray-900">{row.mentorNome}</td>
-                    <td className="py-2 pr-4 text-gray-600">{row.mes}</td>
-                    <td className="py-2 pr-4 text-gray-600">{row.qtdeMentorados}</td>
-                    <td
-                      className={`py-2 pr-4 font-medium ${
-                        row.status === 'atingiu'
-                          ? 'text-green-700'
-                          : row.status === 'nao_atingiu'
-                            ? 'text-red-700'
-                            : 'text-gray-900'
-                      }`}
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[720px] text-left text-sm">
+            <thead>
+              <tr className="border-b border-gray-200 text-gray-500">
+                <th className="py-2 pr-4 font-medium">Mentor</th>
+                <th className="py-2 pr-4 font-medium">Meta</th>
+                {MESES.map(mes => (
+                  <th key={mes} className="py-2 pr-4 font-medium">
+                    {mes}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {mentoresFiltrados.map(mentor => {
+                const isExpandido = expandido === mentor.id
+                return (
+                  <Fragment key={mentor.id}>
+                    <tr
+                      onClick={() => setExpandido(isExpandido ? null : mentor.id)}
+                      onKeyDown={e => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          setExpandido(isExpandido ? null : mentor.id)
+                        }
+                      }}
+                      tabIndex={0}
+                      role="button"
+                      aria-expanded={isExpandido}
+                      className="cursor-pointer border-b border-gray-100 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset"
                     >
-                      {row.sessoesRealizadas ?? '—'}
-                    </td>
-                    <td className="py-2 pr-4 text-gray-600">{row.metaMensal}</td>
-                    <td className="py-2 pr-4">
-                      <StatusBadge status={row.status} />
-                    </td>
-                  </tr>
-                  {isExpandida && (
-                    <tr className="border-b border-gray-100 bg-gray-50">
-                      <td colSpan={6} className="py-2 pr-4 text-xs text-gray-500">
-                        <span className="font-semibold text-gray-700">Semanas:</span>
-                        <span className="ml-2 inline-flex flex-wrap gap-x-6 gap-y-1">
-                          {row.semanas.map((s, i) => (
-                            <span key={i}>
-                              <span className="font-semibold text-gray-700">Semana {i + 1}:</span> {s ?? '—'}
-                            </span>
-                          ))}
-                        </span>
-                      </td>
+                      <td className="py-2 pr-4 text-gray-900">{mentor.nome}</td>
+                      <td className="py-2 pr-4 text-gray-600">{mentor.metaMensal}</td>
+                      {mentor.meses.map(mes => (
+                        <td key={mes.mes} className="py-2 pr-4">
+                          <SessoesBadge status={getStatus(mes, mentor.metaMensal)} valor={mes.total} />
+                        </td>
+                      ))}
                     </tr>
-                  )}
-                </Fragment>
-              )
-            })}
-          </tbody>
-        </table>
-        {filtradas.length === 0 && (
-          <p className="py-6 text-center text-sm text-gray-400">Nenhum registro encontrado para os filtros selecionados.</p>
-        )}
-      </div>
+                    {isExpandido && (
+                      <tr className="border-b border-gray-100 bg-gray-50">
+                        <td colSpan={2 + MESES.length} className="py-3 pr-4 text-xs text-gray-500">
+                          <div className="flex flex-col gap-2">
+                            {mentor.meses.map(mes => (
+                              <div key={mes.mes}>
+                                <span className="font-semibold text-gray-700">{mes.mes}:</span>{' '}
+                                <span className="inline-flex flex-wrap gap-x-6 gap-y-1">
+                                  {mes.semanas.map((s, i) => (
+                                    <span key={i}>
+                                      <span className="font-semibold text-gray-700">Semana {i + 1}:</span> {s ?? '—'}
+                                    </span>
+                                  ))}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </td>
+                      </tr>
+                    )}
+                  </Fragment>
+                )
+              })}
+            </tbody>
+          </table>
+          {mentoresFiltrados.length === 0 && (
+            <p className="py-6 text-center text-sm text-gray-400">Nenhum registro encontrado para os filtros selecionados.</p>
+          )}
+        </div>
       )}
     </Card>
   )
