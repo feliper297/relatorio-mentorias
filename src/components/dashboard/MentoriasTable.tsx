@@ -163,6 +163,7 @@ export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
             <thead>
               <tr className="border-b border-gray-200 text-gray-500">
                 <th className="py-2 pr-4 font-medium">Mentor</th>
+                <th className="py-2 pr-4 font-medium">Mentorados</th>
                 <th className="py-2 pr-4 font-medium">Meta</th>
                 {MESES.map(mes => (
                   <th key={mes} className="py-2 pr-4 font-medium">
@@ -190,6 +191,7 @@ export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
                       className="cursor-pointer border-b border-gray-100 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset"
                     >
                       <td className="py-2 pr-4 text-gray-900">{mentor.nome}</td>
+                      <td className="py-2 pr-4 text-gray-600">{mentor.qtdeMentorados}</td>
                       <td className="py-2 pr-4 text-gray-600">{mentor.metaMensal}</td>
                       {mentor.meses.map(mes => (
                         <td key={mes.mes} className="py-2 pr-4">
@@ -199,7 +201,7 @@ export default function MentoriasTable({ mentores }: { mentores: Mentor[] }) {
                     </tr>
                     {isExpandido && (
                       <tr className="border-b border-gray-100 bg-gray-50">
-                        <td colSpan={2 + MESES.length} className="py-3 pr-4 text-xs text-gray-500">
+                        <td colSpan={3 + MESES.length} className="py-3 pr-4 text-xs text-gray-500">
                           <div className="flex flex-col gap-2">
                             {mentor.meses.map(mes => (
                               <div key={mes.mes}>
