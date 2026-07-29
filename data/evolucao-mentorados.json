@@ -54,10 +54,10 @@
       { "mes": "Abril", "semanas": [100, null, 100, null], "media": 100 },
       { "mes": "Maio", "semanas": [null, null, 100, 0], "media": 50 },
       { "mes": "Junho", "semanas": [null, null, 50, null], "media": 50 },
-      { "mes": "Julho", "semanas": [0, 0, 100, 100], "media": 50 }
+      { "mes": "Julho", "semanas": [100, 100, 0, null], "media": 66.67 }
     ],
-    "mediaTotal": 62.5,
-    "evolucaoClara": { "sim": 6, "nao": 4 }
+    "mediaTotal": 66.67,
+    "evolucaoClara": { "sim": 6, "nao": 3 }
   },
   {
     "nome": "Ryan",
