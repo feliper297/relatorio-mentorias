@@ -9,7 +9,7 @@
       { "mes": "Julho", "semanas": [100, 100, null, null], "media": 100 }
     ],
     "mediaTotal": 77.08,
-    "evolucaoClara": { "sim": 7, "nao": 3 }
+    "evolucaoClara": { "sim": 8, "nao": 3 }
   },
   {
     "nome": "Felipe",
@@ -45,7 +45,7 @@
       { "mes": "Julho", "semanas": [null, 100, null, null], "media": 100 }
     ],
     "mediaTotal": 87.5,
-    "evolucaoClara": { "sim": 6, "nao": 1 }
+    "evolucaoClara": { "sim": 7, "nao": 1 }
   },
   {
     "nome": "Rafael",
@@ -57,7 +57,7 @@
       { "mes": "Julho", "semanas": [0, 0, null, null], "media": 0 }
     ],
     "mediaTotal": 50,
-    "evolucaoClara": { "sim": 4, "nao": 4 }
+    "evolucaoClara": { "sim": 6, "nao": 4 }
   },
   {
     "nome": "Ryan",
@@ -69,7 +69,7 @@
       { "mes": "Julho", "semanas": [null, null, null, null], "media": null }
     ],
     "mediaTotal": 100,
-    "evolucaoClara": { "sim": 9, "nao": 0 }
+    "evolucaoClara": { "sim": 11, "nao": 0 }
   },
   {
     "nome": "Santana",
@@ -105,6 +105,6 @@
       { "mes": "Julho", "semanas": [null, null, null, null], "media": null }
     ],
     "mediaTotal": 91.67,
-    "evolucaoClara": { "sim": 6, "nao": 1 }
+    "evolucaoClara": { "sim": 6, "nao": 2 }
   }
 ]

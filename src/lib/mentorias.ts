@@ -116,19 +116,19 @@ export function getGoalAdherence(mentores: Mentor[]): GoalAdherenceSlice[] {
 
 export type MentorInativo = { id: string; nome: string; ultimasSemanas: (number | null)[] }
 
-// Aproxima "últimos 15 dias" pelas 2 últimas semanas de Julho (S01 e S02), já que os
+// Aproxima "últimos 15 dias" pelas 2 últimas semanas de Julho (S02 e S03), já que os
 // dados são semanais e não têm datas exatas (ver conversa que definiu essa regra).
 export function getMentoresInativos15Dias(mentores: Mentor[]): MentorInativo[] {
   return mentores
     .filter(mentor => {
       const julho = mentor.meses.find(m => m.mes === 'Julho')
       if (!julho) return false
-      const [s01, s02] = julho.semanas
-      return !s01 && !s02
+      const [, s02, s03] = julho.semanas
+      return !s02 && !s03
     })
     .map(mentor => {
       const julho = mentor.meses.find(m => m.mes === 'Julho')!
-      return { id: mentor.id, nome: mentor.nome, ultimasSemanas: julho.semanas.slice(0, 2) }
+      return { id: mentor.id, nome: mentor.nome, ultimasSemanas: julho.semanas.slice(1, 3) }
     })
 }
 
