@@ -6,7 +6,7 @@
       { "mes": "Abril", "semanas": [100, 0, 0, null], "media": 33.33 },
       { "mes": "Maio", "semanas": [null, 50, null, 100], "media": 75 },
       { "mes": "Junho", "semanas": [null, null, 100, 100], "media": 100 },
-      { "mes": "Julho", "semanas": [100, 100, null, null], "media": 100 }
+      { "mes": "Julho", "semanas": [100, 100, 100, null], "media": 100 }
     ],
     "mediaTotal": 77.08,
     "evolucaoClara": { "sim": 8, "nao": 3 }
@@ -42,7 +42,7 @@
       { "mes": "Abril", "semanas": [null, 0, null, 100], "media": 50 },
       { "mes": "Maio", "semanas": [null, null, 100, 100], "media": 100 },
       { "mes": "Junho", "semanas": [100, null, 100, null], "media": 100 },
-      { "mes": "Julho", "semanas": [null, 100, null, null], "media": 100 }
+      { "mes": "Julho", "semanas": [100, 100, null, null], "media": 100 }
     ],
     "mediaTotal": 87.5,
     "evolucaoClara": { "sim": 7, "nao": 1 }
@@ -54,9 +54,9 @@
       { "mes": "Abril", "semanas": [100, null, 100, null], "media": 100 },
       { "mes": "Maio", "semanas": [null, null, 100, 0], "media": 50 },
       { "mes": "Junho", "semanas": [null, null, 50, null], "media": 50 },
-      { "mes": "Julho", "semanas": [0, 0, null, null], "media": 0 }
+      { "mes": "Julho", "semanas": [0, 0, 100, 100], "media": 50 }
     ],
-    "mediaTotal": 50,
+    "mediaTotal": 62.5,
     "evolucaoClara": { "sim": 6, "nao": 4 }
   },
   {
@@ -66,7 +66,7 @@
       { "mes": "Abril", "semanas": [null, 100, 100, 100], "media": 100 },
       { "mes": "Maio", "semanas": [100, null, 100, 100], "media": 100 },
       { "mes": "Junho", "semanas": [100, null, 100, 100], "media": 100 },
-      { "mes": "Julho", "semanas": [null, null, null, null], "media": null }
+      { "mes": "Julho", "semanas": [100, 100, null, null], "media": 100 }
     ],
     "mediaTotal": 100,
     "evolucaoClara": { "sim": 11, "nao": 0 }
@@ -102,9 +102,9 @@
       { "mes": "Abril", "semanas": [null, 100, 100, 100], "media": 100 },
       { "mes": "Maio", "semanas": [100, null, null, 50], "media": 75 },
       { "mes": "Junho", "semanas": [null, null, null, 100], "media": 100 },
-      { "mes": "Julho", "semanas": [null, null, null, null], "media": null }
+      { "mes": "Julho", "semanas": [0, null, null, null], "media": 0 }
     ],
-    "mediaTotal": 91.67,
+    "mediaTotal": 68.75,
     "evolucaoClara": { "sim": 6, "nao": 2 }
   }
 ]
