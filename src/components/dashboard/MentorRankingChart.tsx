@@ -14,9 +14,9 @@ export default function MentorRankingChart({ mentores }: { mentores: Mentor[] })
       <h2 className="text-sm font-semibold text-gray-700">Ranking de mentores (total geral de sessões)</h2>
       <p className="mb-4 text-xs text-gray-400">Inclui sessões parciais do mês em andamento (Julho)</p>
       <ResponsiveContainer width="100%" height={height}>
-        <BarChart data={data} layout="vertical" margin={{ left: 24 }}>
+        <BarChart data={data} layout="vertical" margin={{ left: 24, right: 24 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" horizontal={false} />
-          <XAxis type="number" tick={{ fontSize: 12 }} allowDecimals={false} />
+          <XAxis type="number" tick={{ fontSize: 12 }} allowDecimals={false} domain={[0, 'dataMax + 4']} />
           <YAxis type="category" dataKey="nome" tick={{ fontSize: 12 }} width={90} />
           <Tooltip />
           <Bar dataKey="totalGeral" name="Sessões" fill="#2563eb" radius={[0, 4, 4, 0]}>
