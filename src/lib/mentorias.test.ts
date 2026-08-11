@@ -45,7 +45,7 @@ describe('getOverview', () => {
     const result = getOverview(fixture)
     expect(result.totalSessoes).toBe(9) // 4+2+1+2
     expect(result.mentoresAtivos).toBe(2)
-    expect(result.mentoradosAtendidos).toBe(9) // mentorados únicos (data/mentorados.json), independe dos mentores passados
+    expect(result.mentoradosAtendidos).toBe(8) // mentorados únicos (data/mentorados.json), independe dos mentores passados
     // fechados: Ana Mar(4>=4 atingiu), Ana Abr(2<4 não), Bruno Mar(1<2 não), Bruno Abr(2>=2 atingiu)
     // 2 de 4 fechados = 50%
     expect(result.taxaAtingimento).toBe(50)
@@ -56,7 +56,7 @@ describe('getOverview', () => {
     expect(() => getOverview([])).not.toThrow()
     expect(result.totalSessoes).toBe(0)
     expect(result.mentoresAtivos).toBe(0)
-    expect(result.mentoradosAtendidos).toBe(9) // lista de mentorados únicos é global, não depende de mentores
+    expect(result.mentoradosAtendidos).toBe(8) // lista de mentorados únicos é global, não depende de mentores
     expect(result.taxaAtingimento).toBe(0)
   })
 })
@@ -72,6 +72,11 @@ describe('getStatus', () => {
 
   it('retorna nao_atingiu quando total < meta', () => {
     expect(getStatus({ total: 2 }, 4)).toBe('nao_atingiu')
+  })
+
+  it('usa metaOverride do mês quando presente, ignorando a meta padrão do mentor', () => {
+    expect(getStatus({ total: 7, metaOverride: 6 }, 8)).toBe('atingiu')
+    expect(getStatus({ total: 5, metaOverride: 6 }, 8)).toBe('nao_atingiu')
   })
 })
 

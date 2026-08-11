@@ -3,8 +3,8 @@ import mentoradosJson from '../../data/mentorados.json'
 import evolucaoMentoradosJson from '../../data/evolucao-mentorados.json'
 import type { Mentor, MentoradoEvolucao, MesData, MesNome } from '@/types/mentoria'
 
-export const MESES: MesNome[] = ['Março', 'Abril', 'Maio', 'Junho', 'Julho']
-export const MESES_EVOLUCAO_MENTORADOS: MesNome[] = ['Abril', 'Maio', 'Junho', 'Julho']
+export const MESES: MesNome[] = ['Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto']
+export const MESES_EVOLUCAO_MENTORADOS: MesNome[] = ['Abril', 'Maio', 'Junho', 'Julho', 'Agosto']
 
 export function getMentores(): Mentor[] {
   return mentoresJson as Mentor[]
@@ -36,7 +36,7 @@ export function getOverview(mentores: Mentor[]): Overview {
       if (mes.total !== null) {
         totalSessoes += mes.total
         mesesFechados += 1
-        if (mes.total >= mentor.metaMensal) mesesAtingiram += 1
+        if (getStatus(mes, mentor.metaMensal) === 'atingiu') mesesAtingiram += 1
       } else {
         totalSessoes += mes.semanas.reduce((soma: number, s) => soma + (s ?? 0), 0)
       }
@@ -59,6 +59,9 @@ export type MonthlyTrendPoint = {
   meta: number | null
 }
 
+// Nota: a meta agregada usa mesData.metaAgregadoOverride (não metaOverride), pois a meta
+// individual de um mentor pode mudar num mês por uma exceção pontual (ex.: crédito de um
+// mês de transição) sem que a meta total da equipe reflita essa mudança ainda.
 export function getMonthlyTrend(mentores: Mentor[]): MonthlyTrendPoint[] {
   return MESES.map(mesNome => {
     let sessoes = 0
@@ -68,7 +71,7 @@ export function getMonthlyTrend(mentores: Mentor[]): MonthlyTrendPoint[] {
       const mesData = mentor.meses.find(m => m.mes === mesNome)
       if (mesData && mesData.total !== null) {
         sessoes += mesData.total
-        metaTotal += mentor.metaMensal
+        metaTotal += mesData.metaAgregadoOverride ?? mentor.metaMensal
         temFechado = true
       }
     }
@@ -86,9 +89,10 @@ export function getMentorRanking(mentores: Mentor[]): RankingEntry[] {
 
 export type GoalStatus = 'atingiu' | 'nao_atingiu' | 'em_andamento'
 
-export function getStatus(mes: Pick<MesData, 'total'>, metaMensal: number): GoalStatus {
+export function getStatus(mes: Pick<MesData, 'total' | 'metaOverride'>, metaMensal: number): GoalStatus {
   if (mes.total === null) return 'em_andamento'
-  return mes.total >= metaMensal ? 'atingiu' : 'nao_atingiu'
+  const meta = mes.metaOverride ?? metaMensal
+  return mes.total >= meta ? 'atingiu' : 'nao_atingiu'
 }
 
 export type GoalAdherenceSlice = { status: string; value: number; statusKey: GoalStatus }
@@ -116,19 +120,21 @@ export function getGoalAdherence(mentores: Mentor[]): GoalAdherenceSlice[] {
 
 export type MentorInativo = { id: string; nome: string; ultimasSemanas: (number | null)[] }
 
-// Aproxima "últimos 15 dias" pelas 2 últimas semanas de Julho (S02 e S03), já que os
-// dados são semanais e não têm datas exatas (ver conversa que definiu essa regra).
+// Aproxima "últimos 15 dias" pelas 2 semanas mais recentes já ocorridas, já que os dados
+// são semanais e não têm datas exatas. Com Julho fechado e Agosto em andamento (apenas a
+// S01 já aconteceu), essa janela passa a ser S04 de Julho + S01 de Agosto.
 export function getMentoresInativos15Dias(mentores: Mentor[]): MentorInativo[] {
   return mentores
     .filter(mentor => {
       const julho = mentor.meses.find(m => m.mes === 'Julho')
-      if (!julho) return false
-      const [, s02, s03] = julho.semanas
-      return !s02 && !s03
+      const agosto = mentor.meses.find(m => m.mes === 'Agosto')
+      if (!julho || !agosto) return false
+      return !julho.semanas[3] && !agosto.semanas[0]
     })
     .map(mentor => {
       const julho = mentor.meses.find(m => m.mes === 'Julho')!
-      return { id: mentor.id, nome: mentor.nome, ultimasSemanas: julho.semanas.slice(1, 3) }
+      const agosto = mentor.meses.find(m => m.mes === 'Agosto')!
+      return { id: mentor.id, nome: mentor.nome, ultimasSemanas: [julho.semanas[3], agosto.semanas[0]] }
     })
 }
 

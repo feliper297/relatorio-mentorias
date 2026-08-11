@@ -13,7 +13,7 @@ export default function InactiveMentorsAlert({ mentores }: { mentores: Mentor[] 
         Mentores sem mentorias nos últimos 15 dias
       </h2>
       <p className="mb-4 text-xs text-amber-700">
-        Sem sessões registradas nas duas últimas semanas de Julho (S02 e S03)
+        Sem sessões registradas na 4ª semana de Julho e na 1ª semana de Agosto
       </p>
       <ul className="flex flex-wrap gap-2">
         {inativos.map(mentor => (

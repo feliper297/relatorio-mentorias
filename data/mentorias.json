@@ -9,9 +9,10 @@
       { "mes": "Abril", "semanas": [null, null, null, null], "total": 0 },
       { "mes": "Maio", "semanas": [null, 2, null, 2], "total": 4 },
       { "mes": "Junho", "semanas": [null, null, 2, 2], "total": 4 },
-      { "mes": "Julho", "semanas": [null, null, null, null], "total": null }
+      { "mes": "Julho", "semanas": [null, null, null, null], "total": 0 },
+      { "mes": "Agosto", "semanas": [2, null, null, null], "total": null }
     ],
-    "totalGeral": 10
+    "totalGeral": 12
   },
   {
     "id": "alexandre",
@@ -23,7 +24,8 @@
       { "mes": "Abril", "semanas": [null, null, null, null], "total": 0 },
       { "mes": "Maio", "semanas": [null, 3, null, 4], "total": 7 },
       { "mes": "Junho", "semanas": [null, null, 4, 4], "total": 8 },
-      { "mes": "Julho", "semanas": [null, 4, 3, null], "total": null }
+      { "mes": "Julho", "semanas": [null, 4, 3, null], "total": 7, "metaOverride": 6 },
+      { "mes": "Agosto", "semanas": [null, null, null, null], "total": null, "metaOverride": 6, "metaAgregadoOverride": 6 }
     ],
     "totalGeral": 24
   },
@@ -37,9 +39,10 @@
       { "mes": "Abril", "semanas": [2, 1, 1, 1], "total": 5 },
       { "mes": "Maio", "semanas": [2, 1, 2, 1], "total": 6 },
       { "mes": "Junho", "semanas": [2, null, null, null], "total": 2 },
-      { "mes": "Julho", "semanas": [null, null, 3, null], "total": null }
+      { "mes": "Julho", "semanas": [null, null, 3, 2], "total": 5 },
+      { "mes": "Agosto", "semanas": [1, null, null, null], "total": null }
     ],
-    "totalGeral": 19
+    "totalGeral": 22
   },
   {
     "id": "daniel",
@@ -51,7 +54,8 @@
       { "mes": "Abril", "semanas": [2, null, null, null], "total": 2 },
       { "mes": "Maio", "semanas": [null, null, 2, null], "total": 2 },
       { "mes": "Junho", "semanas": [null, null, 3, 3], "total": 6 },
-      { "mes": "Julho", "semanas": [null, null, null, null], "total": null }
+      { "mes": "Julho", "semanas": [null, null, null, null], "total": 0 },
+      { "mes": "Agosto", "semanas": [null, null, null, null], "total": null }
     ],
     "totalGeral": 10
   },
@@ -65,9 +69,10 @@
       { "mes": "Abril", "semanas": [null, 3, 1, 3], "total": 7 },
       { "mes": "Maio", "semanas": [3, null, 3, null], "total": 6 },
       { "mes": "Junho", "semanas": [null, null, 3, 3], "total": 6 },
-      { "mes": "Julho", "semanas": [3, null, null, null], "total": null }
+      { "mes": "Julho", "semanas": [3, null, null, 3], "total": 6 },
+      { "mes": "Agosto", "semanas": [null, null, null, null], "total": null }
     ],
-    "totalGeral": 25
+    "totalGeral": 28
   },
   {
     "id": "guilherme",
@@ -79,9 +84,10 @@
       { "mes": "Abril", "semanas": [2, null, 2, null], "total": 4 },
       { "mes": "Maio", "semanas": [2, null, 2, null], "total": 4 },
       { "mes": "Junho", "semanas": [2, null, 1, 2], "total": 5 },
-      { "mes": "Julho", "semanas": [null, 2, null, null], "total": null }
+      { "mes": "Julho", "semanas": [null, 2, null, 2], "total": 4 },
+      { "mes": "Agosto", "semanas": [null, null, null, null], "total": null }
     ],
-    "totalGeral": 17
+    "totalGeral": 19
   },
   {
     "id": "joao",
@@ -93,9 +99,10 @@
       { "mes": "Abril", "semanas": [2, null, null, 2], "total": 4 },
       { "mes": "Maio", "semanas": [2, null, 2, null], "total": 4 },
       { "mes": "Junho", "semanas": [null, null, null, null], "total": 0 },
-      { "mes": "Julho", "semanas": [null, 2, null, null], "total": null }
+      { "mes": "Julho", "semanas": [null, 2, null, 2], "total": 4 },
+      { "mes": "Agosto", "semanas": [null, null, null, null], "total": null }
     ],
-    "totalGeral": 14
+    "totalGeral": 16
   },
   {
     "id": "matheus",
@@ -107,7 +114,8 @@
       { "mes": "Abril", "semanas": [2, 1, null, 2], "total": 5 },
       { "mes": "Maio", "semanas": [1, 2, null, 2], "total": 5 },
       { "mes": "Junho", "semanas": [null, null, null, 2], "total": 2 },
-      { "mes": "Julho", "semanas": [1, null, null, null], "total": null }
+      { "mes": "Julho", "semanas": [1, null, null, null], "total": 1 },
+      { "mes": "Agosto", "semanas": [null, null, null, null], "total": null }
     ],
     "totalGeral": 19
   },
@@ -121,7 +129,8 @@
       { "mes": "Abril", "semanas": [null, 3, null, 3], "total": 6 },
       { "mes": "Maio", "semanas": [null, null, 3, 3], "total": 6 },
       { "mes": "Junho", "semanas": [null, null, null, 3], "total": 3 },
-      { "mes": "Julho", "semanas": [null, null, 2, null], "total": null }
+      { "mes": "Julho", "semanas": [null, null, 2, null], "total": 2 },
+      { "mes": "Agosto", "semanas": [null, null, null, null], "total": null }
     ],
     "totalGeral": 23
   },
@@ -135,7 +144,8 @@
       { "mes": "Abril", "semanas": [2, null, 2, null], "total": 4 },
       { "mes": "Maio", "semanas": [2, null, null, 2], "total": 4 },
       { "mes": "Junho", "semanas": [null, null, null, 2], "total": 2 },
-      { "mes": "Julho", "semanas": [null, null, null, null], "total": null }
+      { "mes": "Julho", "semanas": [null, null, null, null], "total": 0 },
+      { "mes": "Agosto", "semanas": [null, null, null, null], "total": null }
     ],
     "totalGeral": 14
   }

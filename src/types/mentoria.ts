@@ -1,9 +1,11 @@
-export type MesNome = 'Março' | 'Abril' | 'Maio' | 'Junho' | 'Julho'
+export type MesNome = 'Março' | 'Abril' | 'Maio' | 'Junho' | 'Julho' | 'Agosto'
 
 export type MesData = {
   mes: MesNome
   semanas: (number | null)[] // [S01, S02, S03, S04]
   total: number | null // null = mês em andamento / total não fechado
+  metaOverride?: number // meta usada na avaliação individual do mentor nesse mês, quando difere de Mentor.metaMensal (ex.: mentorado saiu no meio do período)
+  metaAgregadoOverride?: number // meta usada no total agregado do mês (gráfico de tendência), quando diverge de metaOverride (ex.: a meta da equipe só reflete a saída do mentorado a partir do mês seguinte)
 }
 
 export type Mentor = {

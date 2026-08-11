@@ -52,7 +52,7 @@ export default function OverviewCards({ mentores }: { mentores: Mentor[] }) {
       <KpiCard
         label="Sessões realizadas"
         value={String(totalSessoes)}
-        sublabel="Total no período (Mar–Jul)"
+        sublabel="Total no período (Mar–Ago)"
         icon={<IconCalendarCheck />}
       />
       <KpiCard label="Mentores ativos" value={String(mentoresAtivos)} icon={<IconUsers />} />
